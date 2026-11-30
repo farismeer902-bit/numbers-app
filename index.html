@@ -37,7 +37,7 @@
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(184, 151, 83, 0.2);
         }
         .admin-card-glass {
-            background: rgba(46, 11, 20, 0.7);
+            background: rgba(46, 11, 20, 0.72);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border: 1px solid rgba(184, 151, 83, 0.3);
@@ -56,13 +56,13 @@
 </head>
 <body class="bg-amber-50/40 dark:bg-[#120408] min-h-screen text-slate-800 dark:text-amber-100 flex flex-col justify-between selection:bg-[#b89753] selection:text-white transition-colors duration-300">
 
-    <!-- Locked State Overlay (صفحة الانتظار والافتتاح) -->
+    <!-- Locked State Overlay -->
     <div id="closedOverlay" class="fixed inset-0 bg-[#0d0307] z-50 flex items-center justify-center p-4 hidden">
         <div class="max-w-md w-full bg-[#1a070e] border border-[#8c703b]/40 rounded-3xl p-8 text-center space-y-6 shadow-2xl relative overflow-hidden">
             <div class="w-24 h-24 bg-[#2e0b14] rounded-3xl p-2 flex items-center justify-center mx-auto border border-[#b89753]/50 shadow-xl shadow-[#4a1525]/50 overflow-hidden">
-                <img src="https://cdn.phototourl.com/member/2026-11-09-d3183717-c707-41d4-82e3-45dca7770f59.png" alt="شعار جامع أمهات المؤمنين" class="w-full h-full object-contain" crossorigin="anonymous">
+                <img src="https://cdn.imagetourls.com/uploads/tyImg/6pb0JEmU.png" alt="شعار جامع أمهات المؤمنين" class="w-full h-full object-contain" crossorigin="anonymous">
             </div>
-            
+
             <div class="space-y-2">
                 <h2 class="text-2xl font-black text-amber-100">جامع أمهات المؤمنين</h2>
                 <p id="closedMessage" class="text-[#b89753] text-base font-extrabold">انتظر حتى الساعة الخامسة وسوف يفتح الرابط</p>
@@ -86,7 +86,7 @@
         <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
             <div class="flex items-center gap-3">
                 <div class="w-12 h-12 bg-[#2e0b14] rounded-2xl p-1 flex items-center justify-center border border-[#b89753]/40 shadow-md shadow-[#4a1525]/30 overflow-hidden">
-                    <img src="https://cdn.phototourl.com/member/2026-11-09-d3183717-c707-41d4-82e3-45dca7770f59.png" alt="شعار جامع أمهات المؤمنين" class="w-full h-full object-contain" crossorigin="anonymous">
+                    <img src="https://cdn.imagetourls.com/uploads/tyImg/6pb0JEmU.png" alt="شعار جامع أمهات المؤمنين" class="w-full h-full object-contain" crossorigin="anonymous">
                 </div>
                 <div>
                     <h1 class="font-black text-lg text-slate-900 dark:text-amber-100 leading-tight tracking-tight">جامع أمهات المؤمنين</h1>
@@ -94,7 +94,7 @@
                 </div>
             </div>
 
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2.5">
                 <button onclick="toggleTheme()" class="w-10 h-10 rounded-2xl bg-amber-100/50 dark:bg-[#2e0b14] hover:bg-amber-200/50 dark:hover:bg-[#4a1525] text-[#8c703b] dark:text-[#b89753] flex items-center justify-center transition border border-[#b89753]/30 shadow-sm" title="تبديل المظهر">
                     <i id="themeIcon" class="fa-solid fa-moon text-base"></i>
                 </button>
@@ -106,41 +106,234 @@
     <!-- Admin Dashboard Panel -->
     <div id="adminPanelBanner" class="hidden admin-dashboard-glow text-white border-b-2 border-[#b89753]/50 relative overflow-hidden transition-all duration-500">
         <div class="max-w-5xl mx-auto px-4 py-8 relative z-10 space-y-6">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-[#8c703b]/30">
+            <!-- Top Admin Bar -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-[#8c703b]/30">
                 <div class="flex items-center gap-4">
                     <div class="w-16 h-16 bg-gradient-to-tr from-[#b89753] via-[#8c703b] to-[#4a1525] text-white rounded-2xl flex items-center justify-center font-black text-3xl shadow-xl shadow-[#b89753]/20">
                         <i class="fa-solid fa-user-gear"></i>
                     </div>
                     <div>
                         <h2 class="font-black text-2xl text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-[#b89753] to-amber-100">مركز عمليات المشرف</h2>
-                        <p class="text-xs text-amber-200/70 mt-1 font-semibold">إدارة ومتابعة الحجوزات والتفريغ السحابي الفوري</p>
+                        <p class="text-xs text-amber-200/70 mt-1 font-semibold">لوحة الإعلانات، إدارة الطلاب، تعديل الأرقام، سجل النشاطات، والتقارير</p>
                     </div>
                 </div>
-                <div class="flex items-center gap-2.5 flex-wrap">
-                    <button onclick="copyAllBookingsSummary()" class="text-xs font-black px-4 py-2.5 rounded-xl bg-[#2e0b14] hover:bg-[#4a1525] text-amber-200 border border-[#b89753]/40 transition shadow-md flex items-center gap-2">
-                        <i class="fa-solid fa-copy text-sm"></i> نسخ تقرير الحجوزات
+
+                <!-- Action Buttons Toolbar -->
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button onclick="copyAllBookingsSummary()" class="text-xs font-black px-3.5 py-2.5 rounded-xl bg-[#2e0b14] hover:bg-[#4a1525] text-amber-200 border border-[#b89753]/40 transition shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-copy"></i> نسخ التقرير
                     </button>
-                    <button onclick="confirmResetAllBookings()" class="text-xs font-black px-4 py-2.5 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 text-amber-300 border border-amber-500/40 transition shadow-md flex items-center gap-2">
-                        <i class="fa-solid fa-rotate-left text-sm"></i> تفريغ الكُل
+                    <button onclick="copyUnbookedStudents()" class="text-xs font-black px-3.5 py-2.5 rounded-xl bg-[#2e0b14] hover:bg-[#4a1525] text-amber-300 border border-[#b89753]/40 transition shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-user-clock"></i> نسخ المتبقين
                     </button>
-                    <button onclick="handleAdminLogout()" class="text-xs font-black px-4 py-2.5 rounded-xl bg-rose-950/60 hover:bg-rose-900 text-rose-200 border border-rose-500/40 transition shadow-md flex items-center gap-2">
-                        <i class="fa-solid fa-power-off text-sm"></i> خروج
+                    <button onclick="copyStudentNamesOnly()" class="text-xs font-black px-3.5 py-2.5 rounded-xl bg-[#2e0b14] hover:bg-[#4a1525] text-amber-100 border border-[#b89753]/40 transition shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-list-ul"></i> نسخ الأسماء
+                    </button>
+                    <button onclick="exportBookingsCSV()" class="text-xs font-black px-3.5 py-2.5 rounded-xl bg-emerald-950/60 hover:bg-emerald-900 text-emerald-200 border border-emerald-500/40 transition shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-file-csv"></i> تصدير CSV
+                    </button>
+                    <button onclick="exportBackupJSON()" class="text-xs font-black px-3.5 py-2.5 rounded-xl bg-indigo-950/60 hover:bg-indigo-900 text-indigo-200 border border-indigo-500/40 transition shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-download"></i> نسخة JSON
+                    </button>
+                    <button onclick="toggleBookingsPaused()" id="pauseBookingsBtn" class="text-xs font-black px-3.5 py-2.5 rounded-xl bg-amber-950/60 hover:bg-amber-900 text-amber-200 border border-amber-500/40 transition shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-pause"></i> <span id="pauseBookingsLabel">إيقاف الحجز</span>
+                    </button>
+                    <button onclick="toggleAdminLockPreview()" id="adminLockToggleBtn" class="text-xs font-black px-3.5 py-2.5 rounded-xl bg-[#2e0b14] hover:bg-[#4a1525] text-amber-200 border border-[#b89753]/40 transition shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved"></i> <span id="adminLockToggleLabel">تجاوز القفل مفعّل</span>
+                    </button>
+                    <button onclick="confirmResetAllBookings()" class="text-xs font-black px-3.5 py-2.5 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 text-amber-300 border border-amber-500/40 transition shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-left"></i> تفريغ الكُل
+                    </button>
+                    <button onclick="handleAdminLogout()" class="text-xs font-black px-3.5 py-2.5 rounded-xl bg-rose-950/60 hover:bg-rose-900 text-rose-200 border border-rose-500/40 transition shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-power-off"></i> خروج
                     </button>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div class="admin-card-glass p-5 rounded-2xl flex flex-col justify-between">
-                    <span class="text-[11px] font-black text-amber-200/60">إجمالي طلاب الحلقة</span>
-                    <span class="text-3xl font-black text-white mt-3">21</span>
+            <!-- Admin Stats Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div class="admin-card-glass p-4 rounded-2xl flex flex-col justify-between">
+                    <span class="text-[11px] font-black text-amber-200/60">إجمالي الطلاب</span>
+                    <span class="text-2xl sm:text-3xl font-black text-white mt-2">21</span>
                 </div>
-                <div class="admin-card-glass p-5 rounded-2xl flex flex-col justify-between border-[#b89753]/50">
+                <div class="admin-card-glass p-4 rounded-2xl flex flex-col justify-between border-[#b89753]/50">
                     <span class="text-[11px] font-black text-[#b89753]">الأرقام المحجوزة</span>
-                    <span id="adminStatBooked" class="text-3xl font-black text-amber-200 mt-3">0</span>
+                    <span id="adminStatBooked" class="text-2xl sm:text-3xl font-black text-amber-200 mt-2">0</span>
                 </div>
-                <div class="admin-card-glass p-5 rounded-2xl flex flex-col justify-between border-amber-500/40">
-                    <span class="text-[11px] font-black text-amber-400">الأرقام المتاحة</span>
-                    <span id="adminStatRemaining" class="text-3xl font-black text-amber-300 mt-3">21</span>
+                <div class="admin-card-glass p-4 rounded-2xl flex flex-col justify-between border-amber-500/40">
+                    <span class="text-[11px] font-black text-amber-400">الطلاب المتبقون</span>
+                    <span id="adminStatRemaining" class="text-2xl sm:text-3xl font-black text-amber-300 mt-2">21</span>
+                </div>
+                <div class="admin-card-glass p-4 rounded-2xl flex flex-col justify-between border-emerald-500/30">
+                    <span class="text-[11px] font-black text-emerald-300">نسبة الإنجاز</span>
+                    <span id="adminStatPercent" class="text-2xl sm:text-3xl font-black text-emerald-200 mt-2">0%</span>
+                </div>
+            </div>
+
+            <!-- Admin Announcements Board (لوحة الإعلانات وإضافة صورة الإعلان) -->
+            <div class="admin-card-glass p-5 sm:p-6 rounded-3xl space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#8c703b]/30 pb-4">
+                    <div>
+                        <h3 class="font-black text-lg text-amber-100 flex items-center gap-2">
+                            <i class="fa-solid fa-bullhorn text-[#b89753]"></i> لوحة الإعلانات (إضافة صورة الإعلان بنفسك)
+                        </h3>
+                        <p class="text-xs text-amber-200/60 mt-0.5">ارفع صورة إعلان من جهازك أو أضف رابط صورة مع العنوان والنص ليظهر للطلاب</p>
+                    </div>
+                    <button onclick="clearAnnouncementImageDraft()" type="button" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-[#2e0b14] hover:bg-[#4a1525] text-amber-200 border border-[#b89753]/30 transition self-start sm:self-auto">
+                        <i class="fa-solid fa-eraser"></i> مسح حقول الإعلان
+                    </button>
+                </div>
+
+                <form onsubmit="handleSaveAnnouncement(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-7 space-y-3.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-amber-200/80 mb-1">عنوان الإعلان</label>
+                                <input type="text" id="announcementTitle" required placeholder="مثال: تنبيه هام للطلاب"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#1a070e] border border-[#b89753]/40 text-amber-100 text-xs font-bold outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-amber-200/80 mb-1">تصنيف الإعلان</label>
+                                <select id="announcementBadge" class="w-full px-3.5 py-2.5 rounded-xl bg-[#1a070e] border border-[#b89753]/40 text-amber-100 text-xs font-bold outline-none">
+                                    <option value="إعلان هام">إعلان هام</option>
+                                    <option value="تنبيه">تنبيه</option>
+                                    <option value="توجيه">توجيه</option>
+                                    <option value="بشرى وتكريم">بشرى وتكريم</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-amber-200/80 mb-1">نص الإعلان (اختياري)</label>
+                            <textarea id="announcementBody" rows="2" placeholder="اكتب تفاصيل الإعلان أو التوجيه هنا..."
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-[#1a070e] border border-[#b89753]/40 text-amber-100 text-xs font-bold outline-none resize-none"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-amber-200/80 mb-1">رفع صورة الإعلان من الجهاز</label>
+                                <label class="w-full px-3.5 py-2.5 rounded-xl bg-[#2e0b14] hover:bg-[#4a1525] border border-dashed border-[#b89753]/60 text-amber-200 text-xs font-black cursor-pointer flex items-center justify-center gap-2 transition">
+                                    <i class="fa-solid fa-cloud-arrow-up text-[#b89753]"></i> اختر صورة الإعلان
+                                    <input type="file" id="announcementFileInput" accept="image/*" onchange="handleAnnouncementFileUpload(event)" class="hidden">
+                                </label>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-amber-200/80 mb-1">أو أدخل رابط صورة الإعلان</label>
+                                <input type="url" id="announcementImageUrl" oninput="handleAnnouncementUrlChange()" placeholder="https://..."
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#1a070e] border border-[#b89753]/40 text-amber-100 text-xs font-bold outline-none">
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-1 flex-wrap gap-2">
+                            <label class="inline-flex items-center gap-2 text-xs font-bold text-amber-200 cursor-pointer">
+                                <input type="checkbox" id="announcementActiveCheckbox" checked class="accent-[#b89753] w-4 h-4 rounded">
+                                نشر الإعلان فوراً للطلاب
+                            </label>
+                            <button type="submit" class="bg-[#b89753] hover:bg-[#8c703b] text-slate-950 font-black py-2.5 px-5 rounded-xl text-xs transition flex items-center gap-2 shadow-md">
+                                <i class="fa-solid fa-paper-plane"></i> حفظ ونشر الإعلان
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Live Image Preview Box -->
+                    <div class="lg:col-span-5 bg-[#1a070e]/90 border border-[#8c703b]/40 rounded-2xl p-4 flex flex-col justify-between space-y-3">
+                        <div class="flex items-center justify-between text-xs font-bold text-amber-200/70">
+                            <span><i class="fa-solid fa-eye text-[#b89753]"></i> معاينة صورة الإعلان</span>
+                            <button type="button" onclick="removeAnnouncementPreviewImage()" class="text-rose-300 hover:text-rose-200 text-[11px] font-black">إزالة الصورة</button>
+                        </div>
+                        <div id="announcementPreviewContainer" class="h-44 rounded-xl bg-[#2e0b14]/60 border border-dashed border-[#b89753]/30 flex items-center justify-center overflow-hidden">
+                            <span class="text-xs font-bold text-amber-200/40">لم يتم اختيار صورة بعد</span>
+                        </div>
+                        <p class="text-[11px] text-amber-200/50 font-semibold">يتم ضغط الصور المرفوعة تلقائياً لضمان سرعة التحميل في قاعدة البيانات.</p>
+                    </div>
+                </form>
+
+                <!-- Saved Announcements List in Admin -->
+                <div id="adminAnnouncementsList" class="space-y-2.5 pt-2 border-t border-[#8c703b]/20">
+                    <!-- Dynamic Announcements -->
+                </div>
+            </div>
+
+            <!-- Available Numbers Quick Matrix -->
+            <div class="admin-card-glass p-5 sm:p-6 rounded-3xl space-y-4">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <div>
+                        <h3 class="font-black text-base text-amber-100 flex items-center gap-2">
+                            <i class="fa-solid fa-grip text-[#b89753]"></i> خريطة الأرقام (1 - 21)
+                        </h3>
+                        <p class="text-[11px] text-amber-200/60">اضغط على أي رقم متاح لنسخه أو استخدامه في الحجز المباشر</p>
+                    </div>
+                    <button onclick="toggleNumbersMatrix()" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-[#2e0b14] hover:bg-[#4a1525] text-amber-200 border border-[#b89753]/30 transition">
+                        <span id="matrixToggleText">إخفاء / إظهار</span>
+                    </button>
+                </div>
+                <div id="adminNumbersMatrix" class="grid grid-cols-7 sm:grid-cols-11 gap-2">
+                    <!-- Dynamic 1..21 -->
+                </div>
+            </div>
+
+            <!-- Admin Direct Booking & Student Roster Management -->
+            <div class="admin-card-glass p-5 sm:p-6 rounded-3xl space-y-5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#8c703b]/30 pb-4">
+                    <div>
+                        <h3 class="font-black text-lg text-amber-100 flex items-center gap-2">
+                            <i class="fa-solid fa-users-gear text-[#b89753]"></i> متابعة الطلاب وحجز أو تعديل مباشر
+                        </h3>
+                        <p class="text-xs text-amber-200/60 mt-0.5">إدارة حالة كل طالب، تعديل رقمه المحجوز مباشرة، أو نسخ كوده</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="setAdminFilter('all')" id="filterBtnAll" class="px-3 py-1.5 rounded-xl text-xs font-black bg-[#b89753] text-slate-950 transition">الكل (21)</button>
+                        <button onclick="setAdminFilter('booked')" id="filterBtnBooked" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#2e0b14] text-amber-200 border border-[#b89753]/30 hover:bg-[#4a1525] transition">المحجوزون</button>
+                        <button onclick="setAdminFilter('unbooked')" id="filterBtnUnbooked" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#2e0b14] text-amber-200 border border-[#b89753]/30 hover:bg-[#4a1525] transition">غير المحجوزين</button>
+                    </div>
+                </div>
+
+                <!-- Direct Admin Booking Form -->
+                <form onsubmit="handleAdminDirectBook(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-[#1a070e]/70 p-4 rounded-2xl border border-[#8c703b]/30">
+                    <select id="adminStudentSelect" required class="px-3.5 py-2.5 rounded-xl bg-[#2e0b14] border border-[#b89753]/40 text-amber-100 text-xs font-bold outline-none">
+                        <option value="">اختر الطالب...</option>
+                    </select>
+                    <div class="flex gap-2">
+                        <input type="number" id="adminDesiredNumber" required min="1" max="9999" placeholder="الرقم (مثال: 12)"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-[#2e0b14] border border-[#b89753]/40 text-amber-100 text-xs font-black outline-none">
+                        <button type="button" onclick="pickNextAvailableNumberForAdmin()" title="اختيار أول رقم متاح" class="px-3 py-2.5 rounded-xl bg-[#2e0b14] hover:bg-[#4a1525] text-[#b89753] border border-[#b89753]/40 text-xs font-black transition shrink-0">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </button>
+                    </div>
+                    <button type="submit" class="sm:col-span-2 bg-[#b89753] hover:bg-[#8c703b] text-slate-950 font-black py-2.5 px-4 rounded-xl text-xs transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-plus-circle"></i> حجز مباشر للطالب
+                    </button>
+                </form>
+
+                <!-- Admin Search & Roster -->
+                <div class="relative">
+                    <input type="text" id="adminRosterSearch" oninput="renderAdminRoster()" placeholder="ابحث باسم الطالب أو كوده..."
+                        class="w-full pr-10 pl-4 py-2.5 bg-[#1a070e] border border-[#8c703b]/40 rounded-2xl text-xs font-bold text-amber-100 outline-none">
+                    <i class="fa-solid fa-search absolute right-3.5 top-3 text-[#b89753] text-xs"></i>
+                </div>
+
+                <div id="adminStudentRosterContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-96 overflow-y-auto pr-1">
+                    <!-- Dynamic Student Roster -->
+                </div>
+            </div>
+
+            <!-- Live Activity Log Section -->
+            <div class="admin-card-glass p-5 sm:p-6 rounded-3xl space-y-4">
+                <div class="flex items-center justify-between border-b border-[#8c703b]/30 pb-3">
+                    <div>
+                        <h3 class="font-black text-base text-amber-100 flex items-center gap-2">
+                            <i class="fa-solid fa-clock-rotate-left text-[#b89753]"></i> سجل النشاطات اللحظي
+                        </h3>
+                        <p class="text-[11px] text-amber-200/60 mt-0.5">متابعة فورية لكل عمليات الحجز والتعديل والإعلانات والتفريغ</p>
+                    </div>
+                    <button onclick="clearActivityLogs()" class="text-[11px] font-black px-3 py-1.5 rounded-xl bg-rose-950/60 hover:bg-rose-900 text-rose-200 border border-rose-500/40 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-trash-can"></i> مسح السجل
+                    </button>
+                </div>
+
+                <div id="adminActivityLogContainer" class="space-y-2 max-h-64 overflow-y-auto pr-1">
+                    <!-- Dynamic Activity Logs -->
                 </div>
             </div>
         </div>
@@ -148,7 +341,12 @@
 
     <!-- Main App Container -->
     <main class="max-w-5xl mx-auto px-4 py-8 w-full flex-grow space-y-8">
-        
+
+        <!-- Public Announcements Display Section (إعلانات الطلاب) -->
+        <section id="publicAnnouncementsSection" class="hidden space-y-4">
+            <!-- Dynamic Published Announcements -->
+        </section>
+
         <!-- Interactive Visual Statistics & Chart Section -->
         <section class="bg-white dark:bg-[#1a070e] rounded-3xl p-6 md:p-8 shadow-xl border border-amber-200/50 dark:border-[#b89753]/20 space-y-6">
             <div class="flex items-center justify-between pb-4 border-b border-amber-100 dark:border-[#8c703b]/20">
@@ -156,8 +354,11 @@
                     <h3 class="text-lg font-extrabold text-slate-900 dark:text-amber-100 flex items-center gap-2.5">
                         <i class="fa-solid fa-chart-pie text-[#b89753]"></i> إحصائيات ونسبة اكتمال الحجز
                     </h3>
-                    <p class="text-xs font-semibold text-slate-400 mt-0.5">مؤشر بصر تفاعلي يستعرض تقدم تسجيل الطلاب</p>
+                    <p class="text-xs font-semibold text-slate-400 mt-0.5">مؤشر بصري تفاعلي يستعرض تقدم تسجيل الطلاب</p>
                 </div>
+                <span id="bookingStatusBadge" class="text-[11px] font-black px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">
+                    الحجز مفتوح
+                </span>
             </div>
 
             <!-- Visual Progress Bar -->
@@ -201,10 +402,13 @@
                     </h3>
                     <p class="text-xs font-semibold text-slate-400 mt-0.5">عدد الحجوزات: <span id="totalBookingsCount" class="font-black text-[#b89753] bg-amber-50 dark:bg-[#2e0b14] px-2 py-0.5 rounded-md border border-[#b89753]/30">0</span></p>
                 </div>
-                <div class="relative w-full sm:w-72">
+                <div class="relative w-full sm:w-72 flex items-center">
                     <input type="text" id="searchInput" oninput="renderBookings()" placeholder="بحث باسم الطالب أو الرقم..."
-                        class="w-full pr-10 pl-4 py-2.5 bg-slate-50 dark:bg-[#2e0b14] border border-amber-200 dark:border-[#8c703b]/40 rounded-2xl text-xs font-bold text-slate-800 dark:text-amber-100 outline-none shadow-inner">
+                        class="w-full pr-10 pl-8 py-2.5 bg-slate-50 dark:bg-[#2e0b14] border border-amber-200 dark:border-[#8c703b]/40 rounded-2xl text-xs font-bold text-slate-800 dark:text-amber-100 outline-none shadow-inner">
                     <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3 text-[#b89753] text-sm"></i>
+                    <button type="button" onclick="clearMainSearch()" title="مسح البحث" class="absolute left-2.5 text-slate-400 hover:text-rose-500 text-xs">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
                 </div>
             </div>
             <div id="bookingsListContainer"></div>
@@ -234,16 +438,40 @@
         </div>
     </div>
 
+    <!-- Admin Edit Booking Modal -->
+    <div id="editBookingModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-[#1a070e] rounded-3xl p-7 max-w-sm w-full shadow-2xl border border-[#b89753]/50 space-y-5 relative text-amber-100">
+            <button onclick="closeEditBookingModal()" class="absolute left-4 top-4 text-amber-200/70 hover:text-amber-100 w-8 h-8 rounded-full bg-[#2e0b14] flex items-center justify-center">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+            <div class="text-center space-y-1">
+                <h3 class="font-black text-lg text-amber-100">تعديل رقم الطالب المحجوز</h3>
+                <p id="editModalStudentLabel" class="text-xs font-bold text-[#b89753]">الطالب</p>
+            </div>
+            <form onsubmit="handleEditBookingSubmit(event)" class="space-y-4">
+                <input type="hidden" id="editModalOldNumber">
+                <input type="hidden" id="editModalStudentCode">
+                <div>
+                    <label class="block text-xs font-bold text-amber-200/80 mb-1.5">الرقم الجديد:</label>
+                    <input type="number" id="editModalNewNumber" required min="1" max="9999" placeholder="أدخل الرقم الجديد"
+                        class="w-full px-4 py-3.5 bg-[#2e0b14] border border-[#b89753]/40 rounded-2xl text-center font-black outline-none text-amber-100 text-xl">
+                </div>
+                <button type="submit" class="w-full bg-[#b89753] hover:bg-[#8c703b] text-slate-950 font-black py-3.5 rounded-2xl text-xs transition">حفظ التعديل</button>
+            </form>
+        </div>
+    </div>
+
     <div id="toastContainer" class="fixed bottom-6 left-6 z-50 flex flex-col gap-2 max-w-xs"></div>
 
     <!-- Firebase SDK & Script logic -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.3.0/firebase-app.js";
-        import { 
-            getFirestore, 
-            collection, 
+        import {
+            getFirestore,
+            collection,
             doc,
             setDoc,
+            addDoc,
             deleteDoc,
             onSnapshot,
             writeBatch
@@ -287,16 +515,387 @@
 
         const ADMIN_PHONE = "0555997334";
         let bookings = [];
+        let activityLogs = [];
+        let announcements = [];
+        let bookingsPaused = false;
+        let currentAnnouncementImageData = "";
         let isAdminLoggedIn = localStorage.getItem("numbers_admin") === "true";
+        let adminBypassLock = true;
+        let adminRosterFilter = "all";
+        let showMatrixGrid = true;
         let loggedInStudent = JSON.parse(localStorage.getItem("numbers_student") || "null");
 
         window.onload = function() {
             initTheme();
+            populateAdminStudentSelect();
             checkTimeRestriction();
-            setInterval(checkTimeRestriction, 1000); 
+            setInterval(checkTimeRestriction, 1000);
             renderHeader();
             renderMainPanel();
             setupRealtimeBookings();
+            setupRealtimeActivityLogs();
+            setupRealtimeAnnouncements();
+            setupRealtimeSystemSettings();
+        };
+
+        function setupRealtimeSystemSettings() {
+            onSnapshot(doc(db, "system_settings", "controls"), (docSnap) => {
+                if (docSnap.exists()) {
+                    bookingsPaused = Boolean(docSnap.data().bookingsPaused);
+                } else {
+                    bookingsPaused = false;
+                }
+                updatePauseUI();
+                renderMainPanel();
+            });
+        }
+
+        window.toggleBookingsPaused = async function() {
+            try {
+                const nextState = !bookingsPaused;
+                await setDoc(doc(db, "system_settings", "controls"), { bookingsPaused: nextState }, { merge: true });
+                await logActivity("admin_book", nextState ? "قام المشرف بإيقاف استقبال الحجوزات مؤقتاً" : "قام المشرف بإعادة فتح استقبال الحجوزات");
+                showToast(nextState ? "تم إيقاف الحجز مؤقتاً" : "تم فتح الحجز للطلاب", "info");
+            } catch (e) {
+                showToast("تعذر تحديث حالة الحجز.", "error");
+            }
+        };
+
+        function updatePauseUI() {
+            const label = document.getElementById('pauseBookingsLabel');
+            const badge = document.getElementById('bookingStatusBadge');
+            if (label) {
+                label.innerText = bookingsPaused ? "فتح الحجز" : "إيقاف الحجز";
+            }
+            if (badge) {
+                if (bookingsPaused) {
+                    badge.innerText = "الحجز متوقف مؤقتاً";
+                    badge.className = "text-[11px] font-black px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/30";
+                } else {
+                    badge.innerText = "الحجز مفتوح";
+                    badge.className = "text-[11px] font-black px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30";
+                }
+            }
+        }
+
+        // Announcements Board Logic
+        window.handleAnnouncementFileUpload = function(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxWidth = 900;
+                    const scale = Math.min(1, maxWidth / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    currentAnnouncementImageData = canvas.toDataURL('image/jpeg', 0.82);
+                    const urlInput = document.getElementById('announcementImageUrl');
+                    if (urlInput) urlInput.value = "";
+                    renderAnnouncementPreview();
+                    showToast("تم تجهيز صورة الإعلان بنجاح!", "success");
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.handleAnnouncementUrlChange = function() {
+            const urlVal = (document.getElementById('announcementImageUrl')?.value || "").trim();
+            currentAnnouncementImageData = urlVal;
+            renderAnnouncementPreview();
+        };
+
+        window.removeAnnouncementPreviewImage = function() {
+            currentAnnouncementImageData = "";
+            const fileInput = document.getElementById('announcementFileInput');
+            const urlInput = document.getElementById('announcementImageUrl');
+            if (fileInput) fileInput.value = "";
+            if (urlInput) urlInput.value = "";
+            renderAnnouncementPreview();
+        };
+
+        window.clearAnnouncementImageDraft = function() {
+            document.getElementById('announcementTitle').value = "";
+            document.getElementById('announcementBody').value = "";
+            document.getElementById('announcementActiveCheckbox').checked = true;
+            removeAnnouncementPreviewImage();
+        };
+
+        function renderAnnouncementPreview() {
+            const container = document.getElementById('announcementPreviewContainer');
+            if (!container) return;
+            if (!currentAnnouncementImageData) {
+                container.innerHTML = `<span class="text-xs font-bold text-amber-200/40">لم يتم اختيار صورة بعد</span>`;
+                return;
+            }
+            container.innerHTML = `<img src="${currentAnnouncementImageData}" alt="معاينة الإعلان" class="w-full h-full object-contain">`;
+        }
+
+        window.handleSaveAnnouncement = async function(event) {
+            event.preventDefault();
+            const title = document.getElementById('announcementTitle').value.trim();
+            const badge = document.getElementById('announcementBadge').value;
+            const body = document.getElementById('announcementBody').value.trim();
+            const active = document.getElementById('announcementActiveCheckbox').checked;
+
+            if (!title) return;
+
+            try {
+                await addDoc(collection(db, "announcements"), {
+                    title,
+                    badge,
+                    body,
+                    imageUrl: currentAnnouncementImageData || "",
+                    active,
+                    createdAtText: new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' }),
+                    createdAt: Date.now()
+                });
+                await logActivity("admin_book", `نشر المشرف إعلاناً بعنوان: "${title}"`);
+                clearAnnouncementImageDraft();
+                showToast("تم حفظ ونشر الإعلان بنجاح!", "success");
+            } catch (e) {
+                showToast("تعذر حفظ الإعلان، تأكد من حجم الصورة أو الاتصال.", "error");
+            }
+        };
+
+        function setupRealtimeAnnouncements() {
+            onSnapshot(collection(db, "announcements"), (snapshot) => {
+                announcements = [];
+                snapshot.forEach((docSnap) => {
+                    announcements.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                announcements.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                renderPublicAnnouncements();
+                renderAdminAnnouncementsList();
+            });
+        }
+
+        function renderPublicAnnouncements() {
+            const section = document.getElementById('publicAnnouncementsSection');
+            if (!section) return;
+
+            const activeList = announcements.filter(a => a.active);
+            if (activeList.length === 0) {
+                section.classList.add('hidden');
+                section.innerHTML = "";
+                return;
+            }
+
+            section.classList.remove('hidden');
+            section.innerHTML = activeList.map(item => `
+                <div class="bg-white dark:bg-[#1a070e] rounded-3xl p-5 md:p-6 shadow-xl border border-[#b89753]/40 space-y-4">
+                    <div class="flex items-center justify-between gap-2 flex-wrap border-b border-amber-100 dark:border-[#8c703b]/20 pb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-3 py-1 rounded-xl bg-[#b89753]/20 text-[#8c703b] dark:text-[#b89753] text-xs font-black border border-[#b89753]/30">
+                                <i class="fa-solid fa-bullhorn"></i> ${item.badge || 'إعلان'}
+                            </span>
+                            <h3 class="font-black text-base md:text-lg text-slate-900 dark:text-amber-100">${item.title}</h3>
+                        </div>
+                        <span class="text-xs font-mono text-slate-400 dark:text-amber-200/50">${item.createdAtText || ''}</span>
+                    </div>
+                    ${item.body ? `<p class="text-xs md:text-sm font-bold text-slate-700 dark:text-amber-200/90 leading-relaxed whitespace-pre-line">${item.body}</p>` : ''}
+                    ${item.imageUrl ? `
+                        <div class="rounded-2xl overflow-hidden border border-[#b89753]/30 bg-amber-50/40 dark:bg-[#2e0b14]/50 p-2 flex justify-center">
+                            <img src="${item.imageUrl}" alt="${item.title}" class="max-h-96 w-auto object-contain rounded-xl">
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        function renderAdminAnnouncementsList() {
+            const container = document.getElementById('adminAnnouncementsList');
+            if (!container || !isAdminLoggedIn) return;
+
+            if (announcements.length === 0) {
+                container.innerHTML = `<p class="text-xs text-amber-200/50 font-bold text-center py-2">لا توجد إعلانات محفوظة حالياً</p>`;
+                return;
+            }
+
+            container.innerHTML = announcements.map(item => `
+                <div class="bg-[#1a070e]/90 border border-[#8c703b]/30 rounded-2xl p-3.5 flex items-center justify-between gap-3 flex-wrap">
+                    <div class="flex items-center gap-3">
+                        ${item.imageUrl
+                            ? `<img src="${item.imageUrl}" alt="" class="w-12 h-12 rounded-xl object-cover border border-[#b89753]/40 shrink-0">`
+                            : `<div class="w-12 h-12 rounded-xl bg-[#2e0b14] border border-[#b89753]/30 flex items-center justify-center text-[#b89753] shrink-0"><i class="fa-solid fa-bullhorn"></i></div>`
+                        }
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="font-black text-xs sm:text-sm text-amber-100">${item.title}</span>
+                                <span class="text-[10px] font-black px-2 py-0.5 rounded-md ${item.active ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/40' : 'bg-amber-950 text-amber-300/70 border border-amber-700/30'}">${item.active ? 'منشور' : 'مخفي'}</span>
+                            </div>
+                            ${item.body ? `<p class="text-[11px] text-amber-200/60 line-clamp-1 mt-0.5">${item.body}</p>` : ''}
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="toggleAnnouncementVisibility('${item.id}', ${!item.active})" class="text-[11px] font-black px-2.5 py-1.5 rounded-xl bg-[#2e0b14] hover:bg-[#4a1525] text-amber-200 border border-[#b89753]/40">
+                            ${item.active ? 'إخفاء' : 'نشر'}
+                        </button>
+                        <button onclick="deleteAnnouncement('${item.id}')" class="text-[11px] font-black px-2.5 py-1.5 rounded-xl bg-rose-950/80 hover:bg-rose-900 text-rose-200 border border-rose-500/40">
+                            حذف
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.toggleAnnouncementVisibility = async function(id, nextActive) {
+            try {
+                await setDoc(doc(db, "announcements", id), { active: nextActive }, { merge: true });
+                showToast(nextActive ? "تم نشر الإعلان للطلاب" : "تم إخفاء الإعلان", "info");
+            } catch (e) {
+                showToast("تعذر تحديث حالة الإعلان.", "error");
+            }
+        };
+
+        window.deleteAnnouncement = async function(id) {
+            if (!window.confirm("هل تريد حذف هذا الإعلان؟")) return;
+            try {
+                await deleteDoc(doc(db, "announcements", id));
+                showToast("تم حذف الإعلان بنجاح.", "info");
+            } catch (e) {
+                showToast("تعذر حذف الإعلان.", "error");
+            }
+        };
+
+        async function logActivity(type, message) {
+            try {
+                await addDoc(collection(db, "activity_logs"), {
+                    type,
+                    message,
+                    timeText: new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+                    createdAt: Date.now()
+                });
+            } catch (e) {
+                console.error("Activity log error", e);
+            }
+        }
+
+        function setupRealtimeActivityLogs() {
+            onSnapshot(collection(db, "activity_logs"), (snapshot) => {
+                activityLogs = [];
+                snapshot.forEach((docSnap) => {
+                    activityLogs.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                activityLogs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                renderActivityLogs();
+            });
+        }
+
+        window.renderActivityLogs = function() {
+            const container = document.getElementById('adminActivityLogContainer');
+            if (!container) return;
+
+            if (activityLogs.length === 0) {
+                container.innerHTML = `<div class="py-6 text-center text-xs text-amber-200/50 font-bold">لا توجد نشاطات مسجلة حتى الآن</div>`;
+                return;
+            }
+
+            const badgeStyles = {
+                book: { icon: "fa-circle-check text-emerald-400" },
+                admin_book: { icon: "fa-user-shield text-[#b89753]" },
+                edit: { icon: "fa-pen-to-square text-sky-400" },
+                delete: { icon: "fa-trash text-rose-400" },
+                reset: { icon: "fa-rotate-left text-amber-400" }
+            };
+
+            container.innerHTML = activityLogs.slice(0, 40).map(item => {
+                const badge = badgeStyles[item.type] || { icon: "fa-bolt text-[#b89753]" };
+                return `
+                    <div class="bg-[#1a070e]/90 border border-[#8c703b]/30 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-2.5 text-xs">
+                            <i class="fa-solid ${badge.icon}"></i>
+                            <span class="text-amber-100 font-bold">${item.message}</span>
+                        </div>
+                        <span class="text-[11px] font-mono text-amber-200/60 shrink-0">${item.timeText || ''}</span>
+                    </div>
+                `;
+            }).join('');
+        };
+
+        window.clearActivityLogs = async function() {
+            if (activityLogs.length === 0) {
+                showToast("سجل النشاطات فارغ بالفعل!", "info");
+                return;
+            }
+            if (!window.confirm("هل تريد مسح جميع سجلات النشاطات؟")) return;
+            try {
+                const batch = writeBatch(db);
+                for (const item of activityLogs) {
+                    batch.delete(doc(db, "activity_logs", item.id));
+                }
+                await batch.commit();
+                showToast("تم مسح سجل النشاطات بنجاح.", "success");
+            } catch (e) {
+                showToast("تعذر مسح السجل.", "error");
+            }
+        };
+
+        function populateAdminStudentSelect() {
+            const select = document.getElementById('adminStudentSelect');
+            if (!select) return;
+            select.innerHTML = `<option value="">اختر الطالب...</option>` +
+                STUDENTS_DATABASE.map(s => `<option value="${s.code}">${s.name} (${s.code})</option>`).join('');
+        }
+
+        window.pickNextAvailableNumberForAdmin = function() {
+            const bookedSet = new Set(bookings.map(b => Number(b.number)));
+            for (let n = 1; n <= 21; n++) {
+                if (!bookedSet.has(n)) {
+                    document.getElementById('adminDesiredNumber').value = n;
+                    showToast(`تم اختيار الرقم المتاح #${n}`, "info");
+                    return;
+                }
+            }
+            showToast("جميع الأرقام من 1 إلى 21 محجوزة", "info");
+        };
+
+        window.toggleNumbersMatrix = function() {
+            showMatrixGrid = !showMatrixGrid;
+            renderNumbersMatrix();
+        };
+
+        function renderNumbersMatrix() {
+            const container = document.getElementById('adminNumbersMatrix');
+            if (!container || !isAdminLoggedIn) return;
+            if (!showMatrixGrid) {
+                container.classList.add('hidden');
+                return;
+            }
+            container.classList.remove('hidden');
+
+            const bookedMap = new Map(bookings.map(b => [Number(b.number), b.studentName]));
+            container.innerHTML = Array.from({ length: 21 }, (_, i) => i + 1).map(num => {
+                const holder = bookedMap.get(num);
+                if (holder) {
+                    return `<div title="محجوز لـ ${holder}" class="py-2 rounded-xl text-center text-xs font-black bg-rose-950/70 text-rose-200 border border-rose-500/40 cursor-not-allowed">#${num}</div>`;
+                }
+                return `<button type="button" onclick="selectAdminMatrixNumber(${num})" title="متاح - اضغط لاختياره" class="py-2 rounded-xl text-center text-xs font-black bg-emerald-950/60 hover:bg-[#b89753] hover:text-slate-950 text-emerald-200 border border-emerald-500/40 transition">#${num}</button>`;
+            }).join('');
+        }
+
+        window.selectAdminMatrixNumber = function(num) {
+            const input = document.getElementById('adminDesiredNumber');
+            if (input) {
+                input.value = num;
+                showToast(`تم تحديد الرقم المتاح #${num}`, "success");
+            }
+        };
+
+        window.toggleAdminLockPreview = function() {
+            adminBypassLock = !adminBypassLock;
+            const label = document.getElementById('adminLockToggleLabel');
+            if (label) {
+                label.innerText = adminBypassLock ? "تجاوز القفل مفعّل" : "تطبيق القفل على المشرف";
+            }
+            checkTimeRestriction();
+            showToast(adminBypassLock ? "تم تفعيل تجاوز القفل للمشرف" : "تم تفعيل فحص القفل الزمني للمشرف", "info");
         };
 
         async function checkTimeRestriction() {
@@ -312,18 +911,18 @@
             const msgEl = document.getElementById('closedMessage');
             const timerBox = document.getElementById('countdownBox');
 
-            if (isAdminLoggedIn) {
+            if (isAdminLoggedIn && adminBypassLock) {
                 overlay.classList.add('hidden');
                 return;
             }
 
             if (currentTimeVal < openTimeVal || currentTimeVal >= closeTimeVal) {
                 overlay.classList.remove('hidden');
-                
+
                 if (currentTimeVal < openTimeVal) {
                     timerBox.classList.remove('hidden');
                     msgEl.innerText = "انتظر حتى الساعة الخامسة وسوف يفتح الرابط";
-                    
+
                     const targetTime = new Date();
                     targetTime.setHours(17, 0, 0, 0);
                     updateCountdown(targetTime, now);
@@ -343,8 +942,7 @@
                         console.error("Auto clear error", e);
                     }
                 }
-            } 
-            else {
+            } else {
                 overlay.classList.add('hidden');
             }
         }
@@ -374,6 +972,8 @@
                 renderTopStudents();
                 updateChartAndStats();
                 updateAdminStats();
+                renderAdminRoster();
+                renderNumbersMatrix();
             });
         }
 
@@ -446,10 +1046,250 @@
             summaryText += `\nإجمالي الحجوزات: ${bookings.length} من ${STUDENTS_DATABASE.length}`;
 
             navigator.clipboard.writeText(summaryText).then(() => {
-                showToast("تم نسخ ملخص الحجوزات بنجاح جاهز للنشر!", "success");
+                showToast("تم نسخ ملخص الحجوزات بنجاح!", "success");
             }).catch(() => {
                 showToast("فشل النسخ للحافظة.", "error");
             });
+        };
+
+        window.copyStudentNamesOnly = function() {
+            const namesText = STUDENTS_DATABASE.map((s, idx) => `${idx + 1}. ${s.name}`).join("\n");
+            navigator.clipboard.writeText(namesText).then(() => {
+                showToast("تم نسخ قائمة أسماء الطلاب بنجاح!", "success");
+            }).catch(() => {
+                showToast("فشل النسخ للحافظة.", "error");
+            });
+        };
+
+        window.copyUnbookedStudents = function() {
+            const bookedCodes = new Set(bookings.map(b => b.studentCode));
+            const unbooked = STUDENTS_DATABASE.filter(s => !bookedCodes.has(s.code));
+            if (unbooked.length === 0) {
+                showToast("جميع الطلاب أتموا الحجز!", "success");
+                return;
+            }
+            let text = "⏳ *الطلاب الذين لم يحجزوا بعد (جامع أمهات المؤمنين)*\n\n";
+            unbooked.forEach((s, i) => {
+                text += `${i + 1}. ${s.name}\n`;
+            });
+            text += `\nالعدد المتبقي: ${unbooked.length} من ${STUDENTS_DATABASE.length}`;
+
+            navigator.clipboard.writeText(text).then(() => {
+                showToast("تم نسخ قائمة الطلاب المتبقين!", "success");
+            }).catch(() => {
+                showToast("فشل النسخ للحافظة.", "error");
+            });
+        };
+
+        window.exportBookingsCSV = function() {
+            if (bookings.length === 0) {
+                showToast("لا توجد حجوزات لتصديرها!", "error");
+                return;
+            }
+            const sorted = [...bookings].sort((a, b) => Number(a.number) - Number(b.number));
+            let csv = "\uFEFFالرقم المحجوز,اسم الطالب,كود الطالب,وقت الحجز\n";
+            sorted.forEach(b => {
+                csv += `"#${b.number}","${b.studentName}","${b.studentCode}","${b.bookedAt}"\n`;
+            });
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `حجوزات-الطلاب-${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("تم تصدير ملف CSV بنجاح!", "success");
+        };
+
+        window.exportBackupJSON = function() {
+            const payload = {
+                exportedAt: new Date().toISOString(),
+                bookingsCount: bookings.length,
+                bookings,
+                announcements: announcements.map(({ id, ...rest }) => rest),
+                activityLogs: activityLogs.map(({ id, ...rest }) => rest)
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `نسخة-احتياطية-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("تم تحميل النسخة الاحتياطية JSON بنجاح!", "success");
+        };
+
+        window.setAdminFilter = function(filter) {
+            adminRosterFilter = filter;
+            const styles = {
+                active: "px-3 py-1.5 rounded-xl text-xs font-black bg-[#b89753] text-slate-950 transition",
+                inactive: "px-3 py-1.5 rounded-xl text-xs font-bold bg-[#2e0b14] text-amber-200 border border-[#b89753]/30 hover:bg-[#4a1525] transition"
+            };
+            document.getElementById('filterBtnAll').className = filter === 'all' ? styles.active : styles.inactive;
+            document.getElementById('filterBtnBooked').className = filter === 'booked' ? styles.active : styles.inactive;
+            document.getElementById('filterBtnUnbooked').className = filter === 'unbooked' ? styles.active : styles.inactive;
+            renderAdminRoster();
+        };
+
+        window.openEditBookingModal = function(oldNumber, studentCode, studentName) {
+            document.getElementById('editModalOldNumber').value = oldNumber;
+            document.getElementById('editModalStudentCode').value = studentCode;
+            document.getElementById('editModalStudentLabel').innerText = `الطالب: ${studentName} (الحالي: #${oldNumber})`;
+            document.getElementById('editModalNewNumber').value = oldNumber;
+            document.getElementById('editBookingModal').classList.remove('hidden');
+        };
+
+        window.closeEditBookingModal = function() {
+            document.getElementById('editBookingModal').classList.add('hidden');
+        };
+
+        window.handleEditBookingSubmit = async function(event) {
+            event.preventDefault();
+            const oldNumber = document.getElementById('editModalOldNumber').value.trim();
+            const newNumber = document.getElementById('editModalNewNumber').value.trim();
+
+            if (!newNumber || newNumber === oldNumber) {
+                closeEditBookingModal();
+                return;
+            }
+
+            const existingTarget = bookings.find(b => b.number === newNumber);
+            if (existingTarget) {
+                showToast(`الرقم (#${newNumber}) محجوز مسبقاً للطالب ${existingTarget.studentName}!`, "error");
+                return;
+            }
+
+            const currentBooking = bookings.find(b => b.number === oldNumber);
+            if (!currentBooking) {
+                showToast("لم يتم العثور على الحجز الأصلي.", "error");
+                closeEditBookingModal();
+                return;
+            }
+
+            try {
+                const batch = writeBatch(db);
+                batch.delete(doc(db, "bookings", oldNumber));
+                batch.set(doc(db, "bookings", newNumber), {
+                    ...currentBooking,
+                    number: newNumber
+                });
+                await batch.commit();
+                await logActivity("edit", `قام المشرف بتعديل رقم الطالب (${currentBooking.studentName}) من #${oldNumber} إلى #${newNumber}`);
+                closeEditBookingModal();
+                showToast(`تم تعديل الرقم إلى (#${newNumber}) بنجاح!`, "success");
+            } catch (e) {
+                showToast("تعذر تعديل الرقم، حاول مرة أخرى.", "error");
+            }
+        };
+
+        window.handleAdminDirectBook = async function(event) {
+            event.preventDefault();
+            const studentCode = document.getElementById('adminStudentSelect').value;
+            const desiredNumber = document.getElementById('adminDesiredNumber').value.trim();
+            if (!studentCode || !desiredNumber) return;
+
+            const student = STUDENTS_DATABASE.find(s => s.code === studentCode);
+            if (!student) return;
+
+            const existingNumberBooking = bookings.find(b => b.number === desiredNumber);
+            if (existingNumberBooking) {
+                showToast(`الرقم (#${desiredNumber}) محجوز مسبقاً للطالب ${existingNumberBooking.studentName}`, "error");
+                return;
+            }
+
+            const existingStudentBooking = bookings.find(b => b.studentCode === studentCode);
+            if (existingStudentBooking) {
+                showToast(`الطالب (${student.name}) لديه حجز مسبق بالرقم (#${existingStudentBooking.number})`, "error");
+                return;
+            }
+
+            const bookingData = {
+                number: desiredNumber,
+                studentName: student.name,
+                studentCode: student.code,
+                bookedAt: new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+            };
+
+            try {
+                await setDoc(doc(db, "bookings", desiredNumber), bookingData);
+                await logActivity("admin_book", `حجز المشرف الرقم (#${desiredNumber}) للطالب (${student.name})`);
+                document.getElementById('adminDesiredNumber').value = "";
+                showToast(`تم حجز الرقم (#${desiredNumber}) للطالب ${student.name} بنجاح!`, "success");
+            } catch (e) {
+                showToast("تعذر إتمام الحجز المباشر.", "error");
+            }
+        };
+
+        window.copyStudentCode = function(code, name) {
+            navigator.clipboard.writeText(code).then(() => {
+                showToast(`تم نسخ كود الطالب (${name}): ${code}`, "success");
+            });
+        };
+
+        window.copyMyBookingCard = function(name, number, timeText) {
+            const text = `جامع أمهات المؤمنين\nالطالب: ${name}\nالرقم المحجوز: #${number}\nالوقت: ${timeText}`;
+            navigator.clipboard.writeText(text).then(() => {
+                showToast("تم نسخ تفاصيل حجزك بنجاح!", "success");
+            });
+        };
+
+        window.clearMainSearch = function() {
+            const input = document.getElementById('searchInput');
+            if (input) {
+                input.value = "";
+                renderBookings();
+            }
+        };
+
+        window.renderAdminRoster = function() {
+            const container = document.getElementById('adminStudentRosterContainer');
+            if (!container || !isAdminLoggedIn) return;
+
+            const search = (document.getElementById('adminRosterSearch')?.value || "").trim().toLowerCase();
+
+            const enriched = STUDENTS_DATABASE.map(student => {
+                const booking = bookings.find(b => b.studentCode === student.code) || null;
+                return { ...student, booking };
+            });
+
+            const filtered = enriched.filter(item => {
+                const matchesSearch = item.name.toLowerCase().includes(search) || item.code.includes(search);
+                if (!matchesSearch) return false;
+                if (adminRosterFilter === 'booked') return Boolean(item.booking);
+                if (adminRosterFilter === 'unbooked') return !item.booking;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="col-span-2 py-8 text-center text-xs text-amber-200/60 font-bold">لا يوجد طلاب مطابقون للبحث أو التصفية</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => `
+                <div class="bg-[#1a070e]/90 border ${item.booking ? 'border-[#b89753]/50' : 'border-amber-900/40'} rounded-2xl p-3.5 flex items-center justify-between gap-2">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="font-black text-sm text-amber-100">${item.name}</span>
+                            <button onclick="copyStudentCode('${item.code}', '${item.name}')" class="text-[10px] font-mono bg-[#2e0b14] text-[#b89753] px-2 py-0.5 rounded-md border border-[#b89753]/30 hover:bg-[#4a1525]" title="نسخ الكود">
+                                ${item.code} <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                        ${item.booking
+                            ? `<p class="text-[11px] font-bold text-emerald-300">محجوز: <span class="font-black text-amber-200">#${item.booking.number}</span> <span class="text-amber-200/50 font-mono">(${item.booking.bookedAt})</span></p>`
+                            : `<p class="text-[11px] font-bold text-amber-200/50">لم يحجز بعد</p>`
+                        }
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        ${item.booking
+                            ? `
+                                <button onclick="openEditBookingModal('${item.booking.number}', '${item.code}', '${item.name}')" class="text-[11px] font-black px-2.5 py-1.5 rounded-xl bg-sky-950/80 hover:bg-sky-900 text-sky-200 border border-sky-500/40">تعديل</button>
+                                <button onclick="deleteBooking('${item.booking.number}')" class="text-[11px] font-black px-2.5 py-1.5 rounded-xl bg-rose-950/80 hover:bg-rose-900 text-rose-200 border border-rose-500/40">تفريغ</button>
+                              `
+                            : `<span class="text-[10px] font-black px-2.5 py-1 rounded-xl bg-amber-950/50 text-amber-300/70 border border-amber-700/30">بانتظار الحجز</span>`
+                        }
+                    </div>
+                </div>
+            `).join('');
         };
 
         window.selectQuickNumber = function(num) {
@@ -460,6 +1300,10 @@
         window.handleMakeBooking = async function(event) {
             event.preventDefault();
             if (!loggedInStudent) return;
+            if (bookingsPaused && !isAdminLoggedIn) {
+                showToast("استقبال الحجوزات متوقف مؤقتاً من قبل المشرف.", "error");
+                return;
+            }
 
             const desiredNumber = document.getElementById('desiredNumberInput').value.trim();
             if (!desiredNumber) return;
@@ -479,6 +1323,7 @@
 
             try {
                 await setDoc(doc(db, "bookings", desiredNumber), bookingData);
+                await logActivity("book", `قام الطالب (${loggedInStudent.name}) بحجز الرقم (#${desiredNumber})`);
                 showToast(`تم حجز الرقم (#${desiredNumber}) بنجاح!`, "success");
             } catch (e) {
                 showToast("حدث خطأ أثناء الحفظ، تأكد من الاتصال بالإنترنت.", "error");
@@ -486,8 +1331,10 @@
         };
 
         window.deleteBooking = async function(number) {
+            const target = bookings.find(b => b.number === number);
             try {
                 await deleteDoc(doc(db, "bookings", number));
+                await logActivity("delete", `قام المشرف بتفريغ الرقم (#${number})${target ? ` الخاص بالطالب (${target.studentName})` : ''}`);
                 showToast(`تم تفريغ حجز الرقم (#${number}) بنجاح.`, "info");
             } catch (e) {
                 showToast("فشل الحذف.", "error");
@@ -500,12 +1347,15 @@
                 return;
             }
             if (window.confirm("هل أنت متأكد من تفريغ جميع الحجوزات من قاعدة البيانات؟")) {
+                if (!window.confirm("تأكيد نهائي: سيتم حذف جميع الأرقام المحجوزة الآن. هل تتابع؟")) return;
+                const count = bookings.length;
                 try {
                     const batch = writeBatch(db);
                     for (let b of bookings) {
                         batch.delete(doc(db, "bookings", b.number));
                     }
                     await batch.commit();
+                    await logActivity("reset", `قام المشرف بتفريغ جميع الحجوزات (${count} حجز)`);
                     showToast("تم تفريغ جميع الحجوزات بنجاح!", "success");
                 } catch (e) {
                     showToast("حدث خطأ أثناء التفريغ.", "error");
@@ -539,12 +1389,17 @@
             const inputCode = document.getElementById('loginInputCode').value.trim();
             if (inputCode === ADMIN_PHONE) {
                 isAdminLoggedIn = true;
+                adminBypassLock = true;
                 localStorage.setItem("numbers_admin", "true");
                 closeLoginModal();
                 checkTimeRestriction();
                 renderHeader();
                 renderBookings();
                 updateAdminStats();
+                renderAdminRoster();
+                renderNumbersMatrix();
+                renderAdminAnnouncementsList();
+                renderActivityLogs();
                 showToast("تم تسجيل دخول المشرف بنجاح!", "success");
             } else {
                 document.getElementById('loginErrorMsg').classList.remove('hidden');
@@ -564,11 +1419,15 @@
         function updateAdminStats() {
             const bookedEl = document.getElementById('adminStatBooked');
             const remEl = document.getElementById('adminStatRemaining');
+            const pctEl = document.getElementById('adminStatPercent');
             const total = STUDENTS_DATABASE.length;
             const bookedCount = bookings.length;
             if (bookedEl && remEl) {
                 bookedEl.innerText = bookedCount;
                 remEl.innerText = Math.max(0, total - bookedCount);
+            }
+            if (pctEl) {
+                pctEl.innerText = `${Math.round((bookedCount / total) * 100)}%`;
             }
         }
 
@@ -594,8 +1453,6 @@
                 `;
             } else {
                 const existingBooking = bookings.find(b => b.studentCode === loggedInStudent.code);
-                
-                // تجميع الأرقام المتاحة بسرعة من 1 إلى 21
                 const bookedNums = bookings.map(b => Number(b.number));
                 const availableNums = Array.from({length: 21}, (_, i) => i + 1).filter(n => !bookedNums.includes(n));
 
@@ -616,12 +1473,20 @@
                         <div class="bg-amber-50 dark:bg-[#2e0b14]/60 border border-[#b89753]/40 rounded-2xl p-6 text-center space-y-3">
                             <h3 class="font-black text-amber-900 dark:text-amber-200 text-base">تم حجز الرقم المميز بنجاح!</h3>
                             <p class="text-xs font-semibold text-amber-800 dark:text-amber-300/80">رقمك المحجوز: <span class="font-black text-2xl text-amber-950 dark:text-amber-100 bg-white dark:bg-[#1a070e] px-4 py-1 rounded-xl border border-[#b89753]/30">#${existingBooking.number}</span></p>
+                            <div class="pt-1">
+                                <button type="button" onclick="copyMyBookingCard('${loggedInStudent.name}', '${existingBooking.number}', '${existingBooking.bookedAt}')" class="text-xs font-black px-4 py-2 rounded-xl bg-[#b89753]/20 hover:bg-[#b89753]/30 text-amber-900 dark:text-amber-200 border border-[#b89753]/40 transition">
+                                    <i class="fa-regular fa-copy"></i> نسخ بطاقة حجزي
+                                </button>
+                            </div>
+                        </div>
+                    ` : bookingsPaused && !isAdminLoggedIn ? `
+                        <div class="bg-rose-50 dark:bg-rose-950/30 border border-rose-500/30 rounded-2xl p-6 text-center space-y-2">
+                            <h3 class="font-black text-rose-700 dark:text-rose-300 text-base">استقبال الحجوزات متوقف مؤقتاً</h3>
+                            <p class="text-xs font-bold text-rose-600/80 dark:text-rose-200/70">يرجى الانتظار حتى يقوم المشرف بإعادة فتح الحجز.</p>
                         </div>
                     ` : `
                         <form onsubmit="handleMakeBooking(event)" class="space-y-4">
                             <label class="block text-xs font-black text-slate-700 dark:text-amber-200/80 mb-1.5">أدخل الرقم المميز أو اختره من الخيارات المتاحة:</label>
-                            
-                            <!-- Quick Pick Grid -->
                             ${availableNums.length > 0 ? `
                                 <div class="flex flex-wrap gap-2 mb-3">
                                     ${availableNums.slice(0, 10).map(num => `
@@ -629,7 +1494,6 @@
                                     `).join('')}
                                 </div>
                             ` : ''}
-
                             <input type="number" id="desiredNumberInput" required min="1" max="9999" placeholder="مثال: 7"
                                 class="w-full px-4 py-4 bg-slate-50 dark:bg-[#2e0b14] border border-amber-200 dark:border-[#8c703b]/40 rounded-2xl text-slate-900 dark:text-amber-100 text-center text-xl font-black outline-none shadow-inner">
                             <button type="submit" class="w-full bg-[#b89753] hover:bg-[#8c703b] text-slate-950 font-black py-4 rounded-2xl shadow-lg text-sm transition">تأكيد وتوثيق الحجز</button>
@@ -656,7 +1520,7 @@
             container.innerHTML = `
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     ${filtered.map(b => `
-                        <div class="${isAdminLoggedIn ? 'bg-[#1a070e] border-[#b89753]/50 text-amber-100' : 'bg-slate-50 dark:bg-[#2e0b14]/50 border-amber-200 dark:border-[#8c703b]/30 text-slate-800 dark:text-amber-100'} border rounded-2xl p-4 flex items-center justify-between">
+                        <div class="${isAdminLoggedIn ? 'bg-[#1a070e] border-[#b89753]/50 text-amber-100' : 'bg-slate-50 dark:bg-[#2e0b14]/50 border-amber-200 dark:border-[#8c703b]/30 text-slate-800 dark:text-amber-100'} border rounded-2xl p-4 flex items-center justify-between gap-2">
                             <div class="flex items-center gap-3.5">
                                 <div class="px-4 py-2.5 bg-[#b89753] text-slate-950 rounded-xl font-black text-2xl shadow">#${b.number}</div>
                                 <div>
@@ -664,7 +1528,12 @@
                                     <span class="text-xs text-slate-400 dark:text-amber-200/50">${b.bookedAt}</span>
                                 </div>
                             </div>
-                            ${isAdminLoggedIn ? `<button onclick="deleteBooking('${b.number}')" class="text-xs bg-rose-950/80 hover:bg-rose-900 text-rose-200 font-bold px-3 py-2 rounded-xl border border-rose-500/40">تفريغ</button>` : ''}
+                            ${isAdminLoggedIn ? `
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button onclick="openEditBookingModal('${b.number}', '${b.studentCode}', '${b.studentName}')" class="text-xs bg-sky-950/80 hover:bg-sky-900 text-sky-200 font-bold px-2.5 py-2 rounded-xl border border-sky-500/40">تعديل</button>
+                                    <button onclick="deleteBooking('${b.number}')" class="text-xs bg-rose-950/80 hover:bg-rose-900 text-rose-200 font-bold px-2.5 py-2 rounded-xl border border-rose-500/40">تفريغ</button>
+                                </div>
+                            ` : ''}
                         </div>
                     `).join('')}
                 </div>
@@ -689,8 +1558,15 @@
             }
             const banner = document.getElementById('adminPanelBanner');
             if (banner) {
-                if (isAdminLoggedIn) banner.classList.remove('hidden');
-                else banner.classList.add('hidden');
+                if (isAdminLoggedIn) {
+                    banner.classList.remove('hidden');
+                    renderAdminRoster();
+                    renderNumbersMatrix();
+                    renderAdminAnnouncementsList();
+                    renderActivityLogs();
+                } else {
+                    banner.classList.add('hidden');
+                }
             }
         }
 
